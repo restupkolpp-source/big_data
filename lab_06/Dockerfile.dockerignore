@@ -1,0 +1,10 @@
+**
+!lab_05/
+lab_05/*
+!lab_05/sample.csv
+!lab_05/risk.onnx
+!lab_05/means.json
+!lab_06/
+lab_06/*
+!lab_06/app/
+!lab_06/requirements.txt

@@ -1,0 +1,21 @@
+NAME                             READY   STATUS        RESTARTS   AGE
+audit-6bf4789f4f-fvprs           1/1     Terminating   0          39s
+audit-6bf4789f4f-l5wns           1/1     Running       0          7m46s
+audit-6bf4789f4f-lx786           1/1     Terminating   0          39s
+audit-6bf4789f4f-tl6z8           1/1     Terminating   0          39s
+canary-7b445d8d5d-s7wm9          1/1     Terminating   0          38s
+cards-driver                     0/1     Completed     0          5m26s
+flink-session-5d8585c8b9-7srl4   1/1     Running       0          4m51s
+kafka-0                          1/1     Running       0          7m9s
+redis-0                          1/1     Running       0          9m19s
+risk-78d5665767-7plnw            1/1     Running       0          7m47s
+risk-78d5665767-cfndd            1/1     Running       0          7m47s
+NAME             REFERENCE          TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+keda-hpa-audit   Deployment/audit   0/200 (avg)   1         4         4          7m45s
+NAME            JOB STATUS   LIFECYCLE STATE
+flink-session                STABLE
+NAME    STATUS      ATTEMPTS   START                  FINISH                 AGE
+cards   COMPLETED   1          2026-12-13T15:53:01Z   2026-12-13T15:53:35Z   9m19s
+JVM 2 805306368
+RESULT {"regions": 85, "checkpoint_sec": 7.429831944999933, "spill_bytes": 0}
+4000

@@ -1,0 +1,16 @@
+groups:
+  - name: lab06
+    rules:
+      - alert: DataDrift
+        expr: lab6_psi > 0.2
+      - alert: SchemaViolation
+        expr: lab6_compliance < 1
+      - alert: AvailabilityLow
+        expr: lab6_availability < 0.999
+      - alert: InefficientJob
+        expr: lab6_efficiency <= 85
+      - alert: HighSpill
+        expr: lab6_spill_bytes > 1e9
+      - alert: MonitoringDown
+        expr: up{job="lab6"} == 0
+        for: 30s

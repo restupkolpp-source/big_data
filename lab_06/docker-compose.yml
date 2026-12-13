@@ -1,0 +1,68 @@
+name: accidents06
+networks:
+  default:
+    name: accidents06
+services:
+  spark-image:
+    image: accidents06-spark:v1
+    build: {context: .., dockerfile: lab_06/Spark.Dockerfile}
+    entrypoint: ["/bin/true"]
+  kubernetes:
+    depends_on:
+      spark-image: {condition: service_completed_successfully}
+    image: accidents06-kubernetes
+    build:
+      context: .
+      dockerfile: Cluster.Dockerfile
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - .:/lab:ro
+      - config:/root/.kube
+    command: [bootstrap.sh]
+  spark-operator: &operator
+    image: accidents06-kubernetes
+    volumes: [".:/lab:ro", "config:/root/.kube:ro"]
+    depends_on:
+      kubernetes: {condition: service_completed_successfully}
+    command: [operators.sh, spark]
+  flink-operator:
+    <<: *operator
+    command: [operators.sh, flink]
+  keda:
+    <<: *operator
+    command: [operators.sh, keda]
+  deploy:
+    <<: *operator
+    volumes: [".:/lab:ro", "config:/root/.kube:ro", "../lab_05/sample.csv:/sample.csv:ro"]
+    command: [deploy.sh]
+    depends_on:
+      spark-operator: {condition: service_completed_successfully}
+      flink-operator: {condition: service_completed_successfully}
+      keda: {condition: service_completed_successfully}
+  load-generator:
+    image: accidents06-risk:v1
+    build: {context: .., dockerfile: lab_06/Dockerfile}
+    command: [python, check.py]
+    depends_on:
+      deploy: {condition: service_completed_successfully}
+    cpus: 1
+    mem_limit: 256m
+    volumes: ["./runtime:/results"]
+  monitor:
+    <<: *operator
+    command: ["-c", "python3 monitor.py"]
+    volumes: [".:/lab:ro", "config:/root/.kube:ro", "./runtime:/results:ro"]
+    ports: ["127.0.0.1:8060:8080"]
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    volumes: ["./monitoring:/etc/prometheus:ro"]
+    ports: ["127.0.0.1:9096:9090"]
+  grafana:
+    image: grafana/grafana:11.5.2
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+    volumes: ["./grafana:/etc/grafana/provisioning:ro"]
+    ports: ["127.0.0.1:3060:3000"]
+volumes:
+  config:

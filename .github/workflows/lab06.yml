@@ -1,0 +1,43 @@
+name: Lab 6 Data CI
+on:
+  push:
+    paths: ['lab_06/**', 'lab_05/*.onnx', 'lab_05/*.csv', 'lab_05/means.json', '.github/workflows/lab06.yml']
+  pull_request:
+    paths: ['lab_06/**', 'lab_05/*.onnx', 'lab_05/*.csv', 'lab_05/means.json', '.github/workflows/lab06.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: lab_06
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r requirements-version.txt
+      - run: python version.py && python validate.py
+      - run: docker compose config --quiet
+  test-and-release:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo install -d -o 10001 -g "$(id -g)" -m 775 runtime
+      - run: docker compose up -d --build
+      - run: |
+          docker compose wait load-generator
+          docker compose logs load-generator
+          test "$(docker inspect -f '{{.State.ExitCode}}' accidents06-load-generator-1)" = 0
+      - run: docker compose exec -T -w /etc/prometheus prometheus promtool test rules test.yml
+      - run: docker compose run --rm --no-deps deploy release.sh
+      - if: always()
+        run: docker compose logs > runtime/compose.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab06-metrics
+          path: lab_06/runtime/

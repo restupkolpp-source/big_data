@@ -1,0 +1,41 @@
+apiVersion: sparkoperator.k8s.io/v1beta2
+kind: SparkApplication
+metadata: {name: cards}
+spec:
+  type: Python
+  mode: cluster
+  image: accidents06-spark:v1
+  imagePullPolicy: IfNotPresent
+  sparkVersion: 3.5.5
+  mainApplicationFile: local:///opt/cards/job.py
+  restartPolicy: {type: OnFailure, onFailureRetries: 2, onFailureRetryInterval: 15}
+  sparkConf:
+    spark.dynamicAllocation.enabled: "true"
+    spark.dynamicAllocation.shuffleTracking.enabled: "true"
+    spark.dynamicAllocation.minExecutors: "1"
+    spark.dynamicAllocation.initialExecutors: "1"
+    spark.dynamicAllocation.maxExecutors: "2"
+    spark.dynamicAllocation.executorIdleTimeout: 15s
+    spark.sql.shuffle.partitions: "4"
+    spark.kubernetes.driver.node.selector.capacity: standard
+    spark.kubernetes.executor.node.selector.capacity: spot
+    spark.driver.extraJavaOptions: "-XX:+UseContainerSupport -XX:ActiveProcessorCount=2"
+    spark.executor.extraJavaOptions: "-XX:+UseContainerSupport -XX:ActiveProcessorCount=1"
+  driver:
+    cores: 1
+    coreLimit: "2"
+    memory: 768m
+    serviceAccount: spark-operator-spark
+  executor:
+    cores: 1
+    coreLimit: "1"
+    memory: 640m
+    tolerations:
+      - {key: spot, operator: Exists, effect: NoSchedule}
+    affinity:
+      podAntiAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 80
+            podAffinityTerm:
+              labelSelector: {matchLabels: {spark-role: executor}}
+              topologyKey: kubernetes.io/hostname

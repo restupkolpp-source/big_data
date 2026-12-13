@@ -1,0 +1,1 @@
+{"before_sec": 0.022118287, "ideal_sec": 3.1511e-05, "after_sec": 3.5191e-05, "cost_per_job": 4.88763888888889e-10, "efficiency": 89.54278082464265, "savings": 99.84089635874605, "normal_p99_ms": 4.171009480198789, "normal_availability": 1.0, "peak_p99_ms": 3.3747971199727536, "peak_availability": 1.0, "availability": 1.0, "psi": 0.0023103900761892314, "compliance": 1.0}

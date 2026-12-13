@@ -1,0 +1,2 @@
+failure sent 400 ok 352 retries 245 p50/p95/p99 ms [107.985 424.527 424.85 ] pods ['risk-78d5665767-7plnw']
+failure sent 400 ok 400 retries 200 p50/p95/p99 ms [30.291 48.47  48.9  ] pods ['risk-78d5665767-7plnw']

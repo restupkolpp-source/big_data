@@ -1,0 +1,30 @@
+apiVersion: batch/v1
+kind: Job
+metadata: {name: cards-gpu}
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: OnFailure
+      nodeSelector: {accelerator: nvidia-gpu}
+      tolerations:
+        - {key: nvidia.com/gpu, operator: Exists, effect: NoSchedule}
+      containers:
+        - name: spark
+          image: accidents06-spark:v1
+          command: [/opt/spark/bin/spark-submit]
+          args:
+            - --master
+            - local[4]
+            - --packages
+            - com.nvidia:rapids-4-spark_2.12:25.04.0
+            - --conf
+            - spark.plugins=com.nvidia.spark.SQLPlugin
+            - --conf
+            - spark.task.resource.gpu.amount=0.25
+            - --conf
+            - spark.executor.resource.gpu.amount=1
+            - /opt/cards/job.py
+          resources:
+            requests: {cpu: "4", memory: 16Gi, nvidia.com/gpu: 1}
+            limits: {cpu: "4", memory: 16Gi, nvidia.com/gpu: 1}
