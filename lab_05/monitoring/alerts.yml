@@ -1,0 +1,13 @@
+groups:
+  - name: risk
+    rules:
+      - alert: HighKafkaLag
+        expr: events_lag > 1000
+        for: 5m
+      - alert: DataDrift
+        expr: lab_psi > 0.2
+      - alert: HighLatency
+        expr: lab_p99 >= 25
+      - alert: ModelDown
+        expr: up{job="risk"} == 0
+        for: 10s

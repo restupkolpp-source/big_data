@@ -1,0 +1,24 @@
+run 328567b61726
+%4|1797175870.874|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker kafka:9092/1: Broker: Coordinator load in progress: retrying
+warm first event ms 1009.396
+warm events/s 91.6 p50/p95/p99 ms [2.28, 3.07, 15.2416] feature [0.2575, 0.3133, 0.3571] onnx [0.096, 0.121, 0.1601] to consumer [1.797, 2.5354, 14.6639]
+baseline first event ms 1000.269
+baseline events/s 99.1 p50/p95/p99 ms [21.0125, 32.3181, 33.5011] feature [0.169, 0.313, 0.5918] onnx [0.059, 0.113, 0.162] to consumer [20.6635, 31.7466, 32.5867]
+normal first event ms 997.683
+normal events/s 99.1 p50/p95/p99 ms [1.551, 2.2103, 4.9051] feature [0.253, 0.3341, 0.4851] onnx [0.092, 0.126, 0.1651] to consumer [1.0735, 1.5731, 3.6674]
+peak first event ms 997.76
+peak events/s 196.2 p50/p95/p99 ms [1.5045, 2.9443, 5.3379] feature [0.26, 0.4223, 1.064] onnx [0.101, 0.14, 0.2261] to consumer [0.99, 2.0222, 3.8426]
+Spark ms [847.273, 1336.6914, 1557.0358]
+max feature skew 0.0 max score delta 8.940696716308594e-08
+replayed batch, new records 32,0 unique events 4208
+## METRICS ##
+REQUIRED_LATENCY=25
+MEASURED_P99_LATENCY=4.9051
+PEAK_P99_LATENCY=5.3379
+LATE_DATA_HANDLED=100
+CHECKPOINT_DURATION_SEC=0.02
+DATA_DRIFT_SCORE=7.7297
+batch 32 input 1 inserted 1
+Simulated driver failure after sink, before commit 32
+batch 32 input 1 inserted 0
+batch 33 input 1 inserted 1

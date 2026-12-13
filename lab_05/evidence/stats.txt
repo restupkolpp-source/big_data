@@ -1,0 +1,52 @@
+воскресенье, 13 декабря 2026 г. 22:31:06
+Line       : accidents05-spark-1 187.27% 224.6MiB / 15.43GiB
+Line       : accidents05-model-server-1 0.19% 38.8MiB / 15.43GiB
+Line       : accidents05-kafka-1 2.06% 380.4MiB / 15.43GiB
+воскресенье, 13 декабря 2026 г. 22:31:10
+Line       : accidents05-spark-1 337.70% 520.3MiB / 15.43GiB
+Line       : accidents05-model-server-1 9.29% 38.9MiB / 15.43GiB
+Line       : accidents05-kafka-1 85.24% 398.8MiB / 15.43GiB
+воскресенье, 13 декабря 2026 г. 22:31:14
+Line       : accidents05-spark-1 493.19% 651.2MiB / 15.43GiB
+Line       : accidents05-model-server-1 9.11% 39.23MiB / 15.43GiB
+Line       : accidents05-kafka-1 63.87% 435.7MiB / 15.43GiB
+воскресенье, 13 декабря 2026 г. 22:31:18
+Line       : accidents05-spark-1 186.44% 705.1MiB / 15.43GiB
+Line       : accidents05-model-server-1 8.36% 38.76MiB / 15.43GiB
+Line       : accidents05-kafka-1 47.05% 472.2MiB / 15.43GiB
+воскресенье, 13 декабря 2026 г. 22:31:23
+Line       : accidents05-spark-1 147.85% 718.4MiB / 15.43GiB
+Line       : accidents05-model-server-1 3.93% 38.98MiB / 15.43GiB
+Line       : accidents05-kafka-1 96.44% 503.4MiB / 15.43GiB
+воскресенье, 13 декабря 2026 г. 22:31:27
+Line       : accidents05-spark-1 199.13% 727.7MiB / 15.43GiB
+Line       : accidents05-model-server-1 11.21% 39.18MiB / 15.43GiB
+Line       : accidents05-kafka-1 38.16% 532.3MiB / 15.43GiB
+воскресенье, 13 декабря 2026 г. 22:31:31
+Line       : accidents05-spark-1 193.17% 757.6MiB / 15.43GiB
+Line       : accidents05-model-server-1 11.25% 38.57MiB / 15.43GiB
+Line       : accidents05-kafka-1 32.15% 574.9MiB / 15.43GiB
+воскресенье, 13 декабря 2026 г. 22:31:35
+Line       : accidents05-spark-1 174.07% 756MiB / 15.43GiB
+Line       : accidents05-model-server-1 16.92% 39.14MiB / 15.43GiB
+Line       : accidents05-kafka-1 84.36% 574.4MiB / 15.43GiB
+воскресенье, 13 декабря 2026 г. 22:31:39
+Line       : accidents05-spark-1 344.16% 849MiB / 15.43GiB
+Line       : accidents05-model-server-1 20.48% 39.46MiB / 15.43GiB
+Line       : accidents05-kafka-1 57.87% 585.6MiB / 15.43GiB
+воскресенье, 13 декабря 2026 г. 22:31:43
+Line       : accidents05-spark-1 25.36% 847.9MiB / 15.43GiB
+Line       : accidents05-model-server-1 49.79% 40.02MiB / 15.43GiB
+Line       : accidents05-kafka-1 114.87% 599.7MiB / 15.43GiB
+воскресенье, 13 декабря 2026 г. 22:31:47
+Line       : accidents05-spark-1 198.97% 270MiB / 15.43GiB
+Line       : accidents05-model-server-1 3.75% 38.78MiB / 15.43GiB
+Line       : accidents05-kafka-1 15.02% 590.3MiB / 15.43GiB
+воскресенье, 13 декабря 2026 г. 22:31:51
+Line       : accidents05-spark-1 235.39% 498.7MiB / 15.43GiB
+Line       : accidents05-model-server-1 3.75% 38.72MiB / 15.43GiB
+Line       : accidents05-kafka-1 16.03% 588.4MiB / 15.43GiB
+воскресенье, 13 декабря 2026 г. 22:31:56
+Line       : accidents05-spark-1 1.48% 564.3MiB / 15.43GiB
+Line       : accidents05-model-server-1 3.31% 38.43MiB / 15.43GiB
+Line       : accidents05-kafka-1 13.28% 588MiB / 15.43GiB
