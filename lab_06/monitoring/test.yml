@@ -1,0 +1,19 @@
+rule_files: [alerts.yml]
+evaluation_interval: 5s
+tests:
+  - interval: 5s
+    input_series:
+      - series: lab6_psi
+        values: '0.002 0.27 0.31'
+      - series: lab6_availability
+        values: '1 0.88 1'
+    alert_rule_test:
+      - eval_time: 5s
+        alertname: DataDrift
+        exp_alerts: [{}]
+      - eval_time: 5s
+        alertname: AvailabilityLow
+        exp_alerts: [{}]
+      - eval_time: 10s
+        alertname: AvailabilityLow
+        exp_alerts: []

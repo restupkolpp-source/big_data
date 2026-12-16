@@ -1,0 +1,4 @@
+pyarrow==19.0.1
+deltalake==0.25.5
+dvc==3.59.2
+pathspec==0.12.1

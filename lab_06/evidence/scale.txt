@@ -1,0 +1,10 @@
+keda-hpa-audit   Deployment/audit   0/200 (avg)   1         4         1          2m17s
+keda-hpa-audit   Deployment/audit   800/200 (avg)   1         4         1          2m21s
+keda-hpa-audit   Deployment/audit   800/200 (avg)   1         4         1          2m25s
+keda-hpa-audit   Deployment/audit   800/200 (avg)   1         4         1          2m29s
+keda-hpa-audit   Deployment/audit   800/200 (avg)   1         4         1          2m33s
+keda-hpa-audit   Deployment/audit   200/200 (avg)   1         4         4          2m37s
+keda-hpa-audit   Deployment/audit   200/200 (avg)   1         4         4          2m41s
+keda-hpa-audit   Deployment/audit   200/200 (avg)   1         4         4          2m45s
+keda-hpa-audit   Deployment/audit   200/200 (avg)   1         4         4          2m49s
+keda-hpa-audit   Deployment/audit   0/200 (avg)   1         4         4          2m54s

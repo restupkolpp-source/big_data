@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: audit}
+spec:
+  selector: {matchLabels: {app: audit}}
+  template:
+    metadata: {labels: {app: audit}}
+    spec:
+      containers:
+        - name: audit
+          image: accidents06-risk:v1
+          command: [python, worker.py]
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: {name: audit}
+spec:
+  scaleTargetRef: {name: audit}
+  minReplicaCount: 1
+  maxReplicaCount: 4
+  pollingInterval: 5
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown: {stabilizationWindowSeconds: 30}
+  triggers:
+    - type: kafka
+      metadata:
+        bootstrapServers: kafka.default.svc.cluster.local:9092
+        consumerGroup: audit
+        topic: cards
+        offsetResetPolicy: earliest
+        lagThreshold: "200"

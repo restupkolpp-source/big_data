@@ -1,0 +1,5 @@
+outs:
+- md5: 01984a672e48f1eaee6e691c2c4f7b6c
+  size: 46995
+  hash: md5
+  path: cards.csv

@@ -1,0 +1,24 @@
+deployment.apps/canary created
+service/canary created
+Waiting for deployment "canary" rollout to finish: 0 of 1 updated replicas are available...
+deployment "canary" successfully rolled out
+Smoke passed
+Canary: 20/400 mirrored requests, max ms 11.094928999909826
+deployment "risk" successfully rolled out
+{"pod": "risk-78d5665767-7plnw", "ready": true}Promoted accidents06-risk:v1
+deployment.apps "canary" deleted
+service "canary" deleted
+deployment.apps/canary created
+service/canary created
+Waiting for deployment "canary" rollout to finish: 0 of 1 updated replicas are available...
+deployment "canary" successfully rolled out
+Smoke passed
+Canary: 20/400 mirrored requests, max ms 20.873663999964265
+Traceback (most recent call last):
+  File "/lab/canary.py", line 31, in <module>
+    assert max(times) < float(os.getenv('MAX_SECONDS', '0.1')), 'canary latency exceeded'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: canary latency exceeded
+Rollback: removing candidate, stable remains accidents06-risk:v1
+deployment.apps "canary" deleted
+service "canary" deleted

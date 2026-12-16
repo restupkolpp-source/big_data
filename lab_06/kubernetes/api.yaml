@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: risk}
+spec:
+  replicas: 2
+  strategy:
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector: {matchLabels: {app: risk}}
+  template:
+    metadata: {labels: {app: risk}}
+    spec:
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector: {matchLabels: {app: risk}}
+                topologyKey: kubernetes.io/hostname
+      containers:
+        - name: risk
+          image: accidents06-risk:v1
+          imagePullPolicy: IfNotPresent
+          readinessProbe:
+            httpGet: {path: /, port: 8080}
+            periodSeconds: 2
+          resources:
+            requests: {cpu: 100m, memory: 96Mi}
+            limits: {cpu: "1", memory: 256Mi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: risk}
+spec:
+  type: NodePort
+  externalTrafficPolicy: Local
+  selector: {app: risk}
+  ports: [{port: 80, targetPort: 8080, nodePort: 30080}]

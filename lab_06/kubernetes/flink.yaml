@@ -1,0 +1,14 @@
+apiVersion: flink.apache.org/v1beta1
+kind: FlinkDeployment
+metadata: {name: flink-session}
+spec:
+  image: flink:1.19.1-scala_2.12-java17
+  flinkVersion: v1_19
+  serviceAccount: flink
+  flinkConfiguration:
+    taskmanager.numberOfTaskSlots: "2"
+  jobManager:
+    resource: {memory: 1024m, cpu: 1}
+  taskManager:
+    resource: {memory: 1536m, cpu: 1}
+    replicas: 1
